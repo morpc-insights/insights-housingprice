@@ -1,52 +1,46 @@
 fields:
-  - name: GEOIDFQ
+  - name: GEO_ID
     type: string
-    description: 'Unique identifier for the geography as issued by MORPC.  These are identical to fully-qualified Census-issued GEOIDs for Census geographies.'
-  - name: SUMLEVEL
-    type: string
-    description: 'Three-digit code which identifies the geography type for which the GEOIDFQ applies.'
+    description: Geographic ID
   - name: NAME
     type: string
-    description: 'Name of the geography.'    
-  - name: YEAR
-    type: integer
-    description: 'Four-digit year for which the variables are summarized.'
-  - name: Number of sales
-    type: integer
-    description: 'Number of sales that are accounted for in the summary'
-  - name: Median home sale price (2023 dollars)
-    type: integer
-    description: 'Median home sale price for the geography, expressed in dollar values which have been adjusted for inflation as of the most recent year present in the data'
-  - name: Median home sale price (year-of dollars)
-    type: integer
-    description: 'Median home sale price for the geography, expressed in dollar values as of the indicated year (not inflation adjusted)'
-  - name: Median income (2023 dollars)
-    type: integer
-    description: 'Median income for residents of the geography, expressed in dollar values which have been adjusted for inflation as of the most recent year present in the data'
-  - name: Median income (year-of dollars)
-    type: integer
-    description: 'Median income for residents of the geography, expressed in dollar values as of the indicated year (not inflation adjusted)'
-  - name: Median income MOE (year-of dollars)
-    type: integer
-    description: 'Margin of error for the median income, expressed in dollar values as of the indicated year (not inflation adjusted)'
-  - name: Mean income (2023 dollars)
-    type: integer
-    description: 'Mean income for residents of the geography, expressed in dollar values which have been adjusted for inflation as of the most recent year present in the data'
-  - name: Mean income (year-of dollars)
-    type: integer
-    description: 'Mean income for residents of the geography, expressed in dollar values as of the indicated year (not inflation adjusted)'
-  - name: Mean income MOE (year-of dollars)
-    type: integer
-    description: 'Margin of error for the mean income, expressed in dollar values as of the indicated year (not inflation adjusted)'
-  - name: Median sale price/income ratio (MSA med inc)
+    description: Name of geography
+  - name: reference_period
+    type: year
+    description: The year for the index.
+  - name: Number of Sales
     type: number
-    description: 'Ratio of median sale price to median resident income, using the median income for the MSA as a whole'
-  - name: Median sale price/income ratio (geography med inc)
+    description: The number of houses sold in the year in the geography
+  - name: Median Sale Price
     type: number
-    description: 'Ratio of median sale price to median resident income, using the median income for the indicated geography'
+    description: The median sale price for all sale for the year in the given geography
+  - name: Median Sale Price MOE
+    type: number
+    description: the error associated with the median sale price
+  - name: Median Household Income (Columbus MSA)
+    type: number
+    description: The median household income for the entire region of interest
+  - name: Sales Price to Income Index (MORPC 15-county region)
+    type: number
+    description: Home sale price for the geography divided by median household income
+      for the Columbus MSA
+  - name: Median Sale Price (2024 Dollars)
+    type: number
+    description: Home sale price adjusted for inflation to most recent year in data
+  - name: Median Household Income (Columbus MSA, 2024 Dollars)
+    type: number
+    description: Median household income for entire region of interest adjusted to
+      most recent year in data
+  - name: Percent Change in Median Sale Price (2024 Dollars)
+    type: number
+    description: The percent change in median sale price from the base year to the
+      year of observation
+  - name: Percent Change in Median Household Income (Columbus MSA, 2024 Dollars)
+    type: number
+    description: The percent change in median household income from the base year
+      to the year of observation
 missingValues:
   - ''
 primaryKey:
-  - GEOIDFQ
-  - YEAR
-   
+  - GEO_ID
+  - reference_period

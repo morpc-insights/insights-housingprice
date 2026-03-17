@@ -9,6 +9,6 @@ path: housingcost-long.csv
 scheme: file
 format: csv
 mediatype: text/csv
-hash: 6f0248d87502a58ea4c1477811a2fac0
-bytes: 420191
+hash: 86a2cd12ba113e0997b13097d6109dad
+bytes: 31614
 schema: housingcost-long.schema.yaml
